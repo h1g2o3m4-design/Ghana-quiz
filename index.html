@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GhanaQuiz</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#f2f5ee;color:#141414;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.45}
+header{background:#141414;color:#fff;padding:14px 18px;overflow:hidden}
+.logo{float:left;font-size:22px;font-weight:bold}
+.logo span{color:#fcd116;margin-right:6px}
+.chip{float:right;font-size:14px;background:#2a2a26;border-radius:20px;padding:6px 12px}
+.strip{height:6px;background:#fcd116;background:repeating-linear-gradient(90deg,#ce1126 0,#ce1126 18px,#fcd116 18px,#fcd116 36px,#006b3f 36px,#006b3f 54px,#141414 54px,#141414 60px)}
+#app{max-width:560px;margin:0 auto;padding:20px 18px 40px}
+h2{font-size:24px;line-height:1.25;margin:8px 0 18px}
+button{font-family:inherit;font-size:inherit;color:#141414;cursor:pointer}
+.cat{display:inline-block;vertical-align:top;width:48%;margin:0 1% 12px 1%;background:#fff;border:2px solid #d9dfd0;border-radius:14px;padding:22px 8px;font-weight:bold;text-align:center;min-height:120px}
+.cat span{display:block;font-size:34px;margin-bottom:8px}
+.mut{color:#5a5f55;font-size:15px;margin-top:14px}
+.top{margin-bottom:16px;overflow:hidden}
+.ghost{float:left;background:none;border:0;font-size:20px;padding:4px 8px 4px 0}
+.cnt{float:right;font-weight:bold}
+.bar{margin:0 50px 0 40px;height:10px;background:#d9dfd0;border-radius:10px;overflow:hidden;position:relative;top:6px}
+.bar i{display:block;height:100%;background:#006b3f}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #d9dfd0;border-radius:12px;padding:16px;margin:0 0 10px 0;font-size:18px}
+.opt.ok{background:#d8f0e1;border-color:#006b3f}
+.opt.no{background:#fbdadd;border-color:#ce1126}
+.fact{background:#fff;border-left:6px solid #fcd116;padding:12px 14px;border-radius:8px;margin:14px 0}
+.main{display:block;width:100%;background:#006b3f;color:#fff;border:0;border-radius:12px;padding:16px;font-size:18px;font-weight:bold;margin-top:10px}
+.alt{display:block;width:100%;background:#fff;border:2px solid #006b3f;border-radius:12px;padding:14px;font-size:17px;font-weight:bold;margin-top:10px}
+.score{font-size:72px;font-weight:bold;line-height:1;margin:10px 0;color:#006b3f}
+.res{text-align:center;padding-top:10px}
+#msg{margin-top:12px;font-size:15px;color:#5a5f55}
+</style>
+</head>
+<body>
+<header><div class="logo"><span>&#9733;</span>GhanaQuiz</div><div id="chip" class="chip"></div></header>
+<div class="strip"></div>
+<div id="app"><noscript>Please turn on JavaScript to play GhanaQuiz.</noscript></div>
+<script>
+var D={
+"History":{e:"📜",q:[
+["In which year did Ghana gain independence?",["1950","1957","1960","1963"],1,"Ghana became independent on 6 March 1957."],
+["Who was Ghana’s first president?",["Kwame Nkrumah","Jerry Rawlings","John Kufuor","Hilla Limann"],0,"Nkrumah led Ghana to independence and became president when it turned republic in 1960."],
+["What was Ghana called before independence?",["Gold Coast","Ivory Coast","Slave Coast","Grain Coast"],0,"The name Gold Coast came from the region’s gold wealth."],
+["On which date is Ghana’s Independence Day?",["6 March","1 July","4 April","25 December"],0,"Nkrumah declared independence in Accra on that day in 1957."],
+["Who led the Ashanti in the 1900 War of the Golden Stool?",["Yaa Asantewaa","Nana Prempeh I","Osei Tutu","Ama Ata Aidoo"],0,"Queen Mother Yaa Asantewaa of Ejisu led the fight against British forces."],
+["What is the capital of the Ashanti Region?",["Kumasi","Tamale","Cape Coast","Ho"],0,"Kumasi is known as the Garden City."],
+["Ghana was the first sub-Saharan African country to gain independence from which power?",["Britain","France","Portugal","Germany"],0,"Ghana’s 1957 independence inspired other African nations."],
+["Cape Coast Castle is linked mainly to which part of history?",["The transatlantic slave trade","The Second World War","The cocoa boom","The railway era"],0,"Today it is a UNESCO World Heritage site and a place of remembrance."],
+["The Golden Stool is sacred to which people?",["The Ashanti","The Ga","The Ewe","The Dagomba"],0,"The Ashanti believe it holds the soul of the nation."],
+["In which year did Ghana become a republic?",["1957","1960","1966","1979"],1,"Ghana became a republic on 1 July 1960."],
+["Who founded the Ashanti Empire around 1700 with the help of priest Okomfo Anokye?",["Osei Tutu I","Yaa Asantewaa","Prempeh II","Opoku Ware"],0,"Osei Tutu united the Ashanti states into one kingdom."],
+["In which year did the Fourth Republic begin?",["1993","1979","1981","2001"],0,"The Fourth Republic began on 7 January 1993."],
+["Which flight lieutenant led coups in 1979 and 1981?",["Jerry Rawlings","John Kufuor","Hilla Limann","Kofi Busia"],0,"He later won elections in 1992 and 1996."],
+["Who won the 2000 presidential election, ending the Rawlings era?",["John Kufuor","John Atta Mills","Nana Akufo-Addo","John Mahama"],0,"Kufuor was president from 2001 to 2009."],
+["Elmina Castle was built in 1482 by which European power?",["Portugal","Britain","Denmark","The Netherlands"],0,"It is the oldest European building south of the Sahara."],
+["Which city was the Gold Coast’s capital before Accra?",["Cape Coast","Kumasi","Takoradi","Tamale"],0,"The capital moved to Accra in 1877."],
+["Modern Ghana took its name from which medieval West African empire?",["The Ghana Empire","The Mali Empire","The Songhai Empire","The Benin Kingdom"],0,"Nkrumah chose the name to honour that historic empire."],
+["Which dam, completed in 1965, created Lake Volta?",["Akosombo Dam","Bui Dam","Kpong Dam","Aswan Dam"],0,"It supplies hydroelectric power to Ghana and nearby countries."],
+["Which president died in office in July 2012?",["John Atta Mills","John Mahama","Nana Akufo-Addo","John Kufuor"],0,"Vice President John Mahama took over after his death."],
+["In which year did Nana Akufo-Addo become president?",["2017","2009","2013","2021"],0,"He was president from 2017 to 2025."]]},
+"Culture and Food":{e:"🍲",q:[
+["What does ‘Akwaaba’ mean?",["Welcome","Goodbye","Thank you","Please"],0,"You will see Akwaaba on signs all over Ghana."],
+["What is Ghana’s official language?",["English","Twi","Ga","French"],0,"English is official, alongside many local languages like Twi, Ewe and Ga."],
+["Waakye is usually cooked with rice and which other ingredient?",["Black-eyed beans","Lentils","Corn","Peanuts"],0,"Sorghum leaves give waakye its reddish-brown colour."],
+["Banku is made from fermented corn dough and what?",["Cassava dough","Rice flour","Plantain","Yam"],0,"Banku is often eaten with tilapia and pepper sauce."],
+["Red red is a bean stew usually served with what?",["Fried plantain","Boiled yam","Rice balls","Bread"],0,"It is named for the red palm oil and the reddish stew."],
+["Shito is best described as what?",["A hot black pepper sauce","A sweet drink","A type of bread","A dance"],0,"Shito goes with kenkey, rice, eggs and almost anything."],
+["Kente is a famous Ghanaian what?",["Woven cloth","Drum","Dish","Festival"],0,"Kente is woven in strips, with the Ashanti and Ewe among its best-known makers."],
+["Homowo, meaning ‘hooting at hunger’, is a festival of which people?",["The Ga","The Ashanti","The Fante","The Dagomba"],0,"It is celebrated in Accra each year."],
+["Adinkra are what?",["Symbols with meanings","Drum rhythms","Palm wine types","Cocoa grades"],0,"Adinkra symbols, like Gye Nyame, are printed on cloth and used in art."],
+["Azonto, which went global around 2011, is a what?",["Dance style","Soup","Football move","Musical instrument"],0,"Azonto dance moves often mimic everyday actions."],
+["Which dish is made by pounding boiled cassava and plantain?",["Fufu","Banku","Tuo zaafi","Gari foto"],0,"Fufu is often served with light soup, palm nut soup or groundnut soup."],
+["Tuo zaafi, or TZ, comes mainly from which part of Ghana?",["The north","The Volta coast","The Ashanti forest belt","Greater Accra"],0,"TZ is a millet or maize dish often served with green leaf soup."],
+["Kelewele is spiced and fried what?",["Plantain","Yam","Cassava","Sweet potato"],0,"Ginger and pepper give kelewele its kick."],
+["Sobolo, a popular Ghanaian drink, is made from which flower?",["Hibiscus","Rose","Sunflower","Jasmine"],0,"Sobolo is also known as bissap or zobo in other countries."],
+["What is the batakari?",["A traditional smock from the north","A type of drum","A palm wine","A harvest festival"],0,"It is worn in northern Ghana and often at special events."],
+["Highlife is a popular music genre that began in which country?",["Ghana","Jamaica","Brazil","Cuba"],0,"Highlife began in Ghana in the early 1900s and spread across West Africa."],
+["Hiplife blends highlife with what?",["Hip-hop","Reggae","Jazz","Country"],0,"Reggie Rockstone is often called the father of hiplife."],
+["The gyil of northern Ghana is what kind of instrument?",["A wooden xylophone","A flute","A drum","A harp"],0,"The gyil is played by peoples such as the Dagara and Lobi."],
+["Chale Wote is a street art festival held in which Accra neighbourhood?",["James Town","Osu","Labadi","Tema"],0,"It brings art, music and performance to the streets."],
+["What does ‘Medaase’ mean in Twi?",["Thank you","Good morning","I am sorry","Come here"],0,"In Twi, ‘Maakye’ means good morning."]]},
+"Football":{e:"⚽",q:[
+["What is the Ghana national team’s nickname?",["The Black Stars","The Super Eagles","The Lions of Teranga","The Indomitable Lions"],0,"The name comes from the black star on Ghana’s flag."],
+["In which year did Ghana reach the World Cup quarter-finals?",["2006","2010","2014","2022"],1,"Ghana lost to Uruguay on penalties in 2010."],
+["Who missed the famous extra-time penalty against Uruguay in 2010?",["Asamoah Gyan","Michael Essien","Sulley Muntari","Kevin-Prince Boateng"],0,"Gyan then scored in the shoot-out, but Ghana still lost."],
+["How many Africa Cup of Nations titles has Ghana won?",["4","2","6","1"],0,"Ghana won in 1963, 1965, 1978 and 1982."],
+["Asante Kotoko are based in which city?",["Kumasi","Accra","Tamale","Takoradi"],0,"Their fierce rival is Accra Hearts of Oak."],
+["Abedi Pele won the UEFA Champions League with which club?",["Marseille","Juventus","Ajax","Lyon"],0,"He won it with Marseille in 1993."],
+["At which World Cup did Ghana first play?",["2006","1998","2010","2002"],0,"Ghana reached the last 16 in Germany in 2006."],
+["Michael Essien is best remembered at which English club?",["Chelsea","Arsenal","Liverpool","Everton"],0,"He joined Chelsea from Lyon in 2005."],
+["In 2009, Ghana’s Black Satellites became the first African team to win which trophy?",["FIFA U-20 World Cup","FIFA World Cup","Olympic gold","Club World Cup"],0,"They won in Egypt, beating Brazil on penalties."],
+["At which Olympics did Ghana win football bronze?",["1992","1996","2008","1984"],0,"Ghana beat Australia in the bronze medal match in Barcelona."],
+["Which stadium in Kumasi is named after a legendary Ghanaian footballer?",["Baba Yara Stadium","Accra Sports Stadium","Cape Coast Stadium","Tamale Stadium"],0,"It is a home ground of Asante Kotoko."],
+["Who is the Black Stars’ all-time top scorer?",["Asamoah Gyan","Abedi Pele","Tony Yeboah","André Ayew"],0,"Gyan scored 51 goals for Ghana."],
+["Which Ghanaian club won the CAF Champions League in 2000?",["Accra Hearts of Oak","Asante Kotoko","Aduana Stars","Medeama"],0,"Hearts of Oak beat Espérance in the final."],
+["André and Jordan Ayew are the sons of which legend?",["Abedi Pele","Tony Yeboah","Asamoah Gyan","Michael Essien"],0,"Abedi Pele’s full name is Abedi Ayew."],
+["Tony Yeboah is best remembered for his goals at which English club?",["Leeds United","Chelsea","Arsenal","Newcastle"],0,"His 1995 volley against Liverpool is a famous goal."],
+["In which year did Ghana win its first Africa Cup of Nations?",["1963","1957","1970","1982"],0,"Ghana won it on home soil in 1963."],
+["Which country hosted the 2010 World Cup, where Ghana reached the quarter-finals?",["South Africa","Brazil","Germany","Egypt"],0,"Ghana was the third African team to reach the quarter-finals."],
+["Stephen Appiah captained Ghana at which World Cup?",["2006","1998","2014","2002"],0,"He led the Black Stars at their first World Cup."],
+["Asamoah Gyan’s famous nickname is what?",["Baby Jet","The Rocket","Black Panther","Golden Boy"],0,"He has been called Baby Jet for much of his career."],
+["Which Ghanaian club plays its home games in Accra and is Kotoko’s big rival?",["Accra Hearts of Oak","Berekum Chelsea","Bechem United","Karela United"],0,"Their meeting is known as the Super Clash."]]},
+"General Knowledge":{e:"🌍",q:[
+["What is Ghana’s currency?",["Cedi","Naira","Rand","Shilling"],0,"The cedi’s name comes from the Akan word for cowrie shell."],
+["Lake Volta is famous for being what?",["One of the world’s largest man-made lakes","Africa’s deepest lake","A salt lake","A crater lake"],0,"It formed after the Akosombo Dam was built."],
+["Which country borders Ghana to the east?",["Togo","Nigeria","Burkina Faso","Côte d’Ivoire"],0,"Côte d’Ivoire is to the west and Burkina Faso to the north."],
+["What does the black star on Ghana’s flag stand for?",["African freedom","Gold","The sun","Unity of regions"],0,"It is the lodestar of African freedom."],
+["Ghana is among the world’s top producers of what crop?",["Cocoa","Coffee","Tea","Wheat"],0,"Ghana is one of the leading cocoa producers."],
+["What is Ghana’s highest mountain?",["Mount Afadjato","Mount Kenya","Mount Cameroon","Mount Nimba"],0,"It is in the Volta Region."],
+["Which Ghanaian served as UN Secretary-General?",["Kofi Annan","Kwame Nkrumah","Ban Ki-moon","John Mahama"],0,"Annan led the UN from 1997 to 2006 and won the Nobel Peace Prize in 2001."],
+["What is the motto on Ghana’s coat of arms?",["Freedom and Justice","Unity and Progress","Faith and Hard Work","Peace and Plenty"],0,"The motto appears on the coat of arms."],
+["How many regions does Ghana have?",["16","10","12","20"],0,"It rose to 16 after new regions were created in 2019."],
+["Kakum National Park is known for its what?",["Canopy walkway","Gold mine","Salt flats","Waterfall"],0,"It is near Cape Coast."],
+["Which city is Ghana’s main seaport, east of Accra?",["Tema","Takoradi","Cape Coast","Ho"],0,"Tema is Ghana’s biggest seaport."],
+["Ghana began commercial offshore oil production in which year?",["2010","1995","2002","2018"],0,"The Jubilee field started producing oil in late 2010."],
+["Ghana is well known for exporting which precious metal?",["Gold","Silver","Platinum","Copper"],0,"Gold is one of Ghana’s top exports."],
+["What is Ghana’s international dialling code?",["+233","+234","+254","+27"],0,"Nigeria is +234 and Kenya is +254."],
+["Which three colours run in stripes on Ghana’s flag?",["Red, gold and green","Blue, white and red","Green, white and black","Yellow, black and red"],0,"The flag also has a black star in the centre."],
+["Which Ghanaian author wrote Our Sister Killjoy?",["Ama Ata Aidoo","Chinua Achebe","Wole Soyinka","Ngũgĩ wa Thiong’o"],0,"She also wrote the play The Dilemma of a Ghost."],
+["Which national park in northern Ghana is famous for elephants?",["Mole National Park","Kakum National Park","Digya National Park","Bui National Park"],0,"Mole is Ghana’s largest wildlife park."],
+["Wli Falls, Ghana’s highest waterfall, is in which region?",["Volta Region","Ashanti Region","Northern Region","Central Region"],0,"It is near the town of Hohoe."],
+["Ghana uses which time zone all year?",["GMT","GMT+1","GMT+2","GMT-1"],0,"Ghana is on GMT and has no daylight saving."],
+["Which city is the capital of the Northern Region?",["Tamale","Wa","Bolgatanga","Sunyani"],0,"Tamale is in the north of Ghana."]]},
+"Ghana Slang":{e:"💬",q:[
+["In Ghana, what does ‘Chale’ usually mean?",["Friend or mate","Enemy","Teacher","Stranger"],0,"Chale is a casual way to address a friend."],
+["What is a ‘trotro’?",["A shared minibus","A motorbike taxi","A street food","A market stall"],0,"Trotros run fixed routes and leave when they are full."],
+["What does ‘Obroni’ mean?",["A foreigner","A teacher","A farmer","A chief"],0,"It is commonly used for foreigners and is often said in a friendly way."],
+["What does ‘Dumsor’ refer to?",["Power outages","Heavy rain","Traffic jams","Fuel shortages"],0,"It means ‘off, on’ in Twi."],
+["What is a ‘borga’?",["A Ghanaian living abroad","A type of bread","A taxi driver","A footballer"],0,"The word is often linked to the German city of Hamburg."],
+["What do people do at a ‘chop bar’?",["Eat local meals","Buy phones","Get a haircut","Catch a bus"],0,"‘Chop’ means ‘to eat’ in Ghanaian pidgin."],
+["What does ‘Ayekoo’ mean?",["Well done","Good night","Sorry","Wait"],0,"People say it to praise someone for their hard work."],
+["Who is the ‘mate’ on a trotro?",["The fare collector","The owner","The mechanic","A police officer"],0,"Mates shout the destination and handle the money."],
+["What does ‘Sika’ mean in Twi?",["Money","Food","House","Road"],0,"Sika also means gold in Akan."],
+["What does ‘Kayayei’ describe?",["Women who carry loads for a living","Market singers","Cloth weavers","Drummers"],0,"They work in busy markets in cities like Accra and Kumasi."],
+["What does ‘Yoo’ usually mean?",["Okay","Goodbye","Please","Welcome"],0,"Yoo is an easy way to agree with someone."],
+["In Twi, what does ‘paa’ add to a phrase like ‘ɛyɛ paa’?",["Very or really","Not","Maybe","Yesterday"],0,"Ɛyɛ paa means ‘it is very good’."]]},
+"Geography":{e:"🧭",q:[
+["Which ocean borders Ghana to the south?",["Atlantic Ocean","Indian Ocean","Mediterranean Sea","Red Sea"],0,"Ghana’s coast faces the Gulf of Guinea."],
+["Which country borders Ghana to the north?",["Burkina Faso","Togo","Mali","Niger"],0,"Ghana’s other neighbours are Togo and Côte d’Ivoire."],
+["The Prime Meridian passes through which Ghanaian city?",["Tema","Kumasi","Tamale","Takoradi"],0,"Ghana is one of few countries the Prime Meridian crosses."],
+["The point where the equator meets the Prime Meridian lies in the Gulf of Guinea, off which country’s coast?",["Ghana","Kenya","Brazil","Egypt"],0,"This spot at 0°N 0°E is nicknamed Null Island."],
+["Ho is the capital of which region?",["Volta Region","Ashanti Region","Western Region","Upper East Region"],0,"Ho lies in the east, not far from the Togo border."],
+["Which city is the capital of the Upper East Region?",["Bolgatanga","Wa","Tamale","Navrongo"],0,"Bolgatanga is known for its woven baskets."],
+["Which city is the capital of the Upper West Region?",["Wa","Bolgatanga","Tamale","Sunyani"],0,"Wa is home to the Wa Naa’s Palace."],
+["Sunyani is the capital of which region?",["Bono Region","Ashanti Region","Eastern Region","Central Region"],0,"Sunyani is in the middle belt of Ghana."],
+["Cape Coast is the capital of which region?",["Central Region","Western Region","Volta Region","Eastern Region"],0,"Cape Coast Castle and Elmina Castle are both in this region."],
+["The River Volta flows into which body of water?",["The Gulf of Guinea","Lake Chad","The Niger River","The Red Sea"],0,"It meets the sea near Ada."],
+["The Harmattan is a dry, dusty wind that blows from where?",["The Sahara","The Atlantic","The Indian Ocean","The Arctic"],0,"It brings hazy skies and cooler nights from about November to March."],
+["How did Lake Bosumtwi, Ghana’s only major natural lake, form?",["By a meteorite impact","By a dam","By a river flood","By human digging"],0,"It is a crater lake near Kumasi."]]}
+};
+var K=Object.keys(D);
+function $(s){return document.querySelector(s)}
+var app=$("#app");
+function sh(a){var r=a.slice(),i,j,t;for(i=r.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=r[i];r[i]=r[j];r[j]=t}return r}
+function ds(t){var d=new Date(t);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+var DAY=86400000,st={n:0,last:""},S={};
+try{var raw=localStorage.getItem("gq");if(raw){st=JSON.parse(raw)}}catch(e){}
+function streak(){var n=new Date().getTime();return(st.last===ds(n)||st.last===ds(n-DAY))?st.n:0}
+function bump(){var n=new Date().getTime(),t=ds(n);if(st.last===t){return}st.n=(st.last===ds(n-DAY))?st.n+1:1;st.last=t;try{localStorage.setItem("gq",JSON.stringify(st))}catch(e){}}
+function chip(){$("#chip").innerHTML="Streak: "+streak()+" day"+(streak()===1?"":"s")}
+function home(){
+ chip();
+ var h='<h2>Pick a category</h2><div>',i;
+ for(i=0;i<K.length;i++){h+='<button class="cat" onclick="go('+i+')"><span>'+D[K[i]].e+'</span>'+K[i]+'</button>'}
+ app.innerHTML=h+'</div><p class="mut">10 questions each. Finish a quiz every day to grow your streak.</p>';
+}
+function go(i){
+ var c=K[i];
+ S={c:c,s:0,i:0,done:0,l:sh(D[c].q).slice(0,10).map(function(a){return{q:a[0],f:a[3],o:sh(a[1].map(function(t,k){return{t:t,ok:k===a[2]}}))}})};
+ show();
+}
+function show(){
+ var q=S.l[S.i],h,k;S.done=0;
+ h='<div class="top"><button class="ghost" onclick="home()">X</button><b class="cnt">'+(S.i+1)+'/10</b><div class="bar"><i style="width:'+(S.i*10)+'%"></i></div></div><h2>'+q.q+'</h2>';
+ for(k=0;k<q.o.length;k++){h+='<button class="opt" onclick="pick('+k+')">'+q.o[k].t+'</button>'}
+ app.innerHTML=h+'<div id="fb"></div>';
+}
+function pick(k){
+ if(S.done){return}S.done=1;
+ var q=S.l[S.i],b=document.querySelectorAll(".opt"),j,right=q.o[k].ok;
+ for(j=0;j<b.length;j++){if(q.o[j].ok){b[j].className+=" ok"}}
+ if(right){S.s++}else{b[k].className+=" no"}
+ $("#fb").innerHTML='<p class="fact"><b>'+(right?"Correct! ":"Not quite. ")+'</b>'+q.f+'</p><button class="main" onclick="next()">'+(S.i<9?"Next question":"See results")+'</button>';
+}
+function next(){S.i++;if(S.i<10){show()}else{end()}}
+function end(){
+ bump();chip();
+ var s=S.s,m=s===10?"Perfect! You really know Ghana.":s>=7?"Great score! Almost a master.":s>=4?"Not bad. Try again to beat it.":"Keep learning, you will get there.";
+ app.innerHTML='<div class="res"><h2>'+S.c+' done</h2><div class="score">'+s+'/10</div><p>'+m+'</p><button class="main" onclick="share()">Share my score</button><button class="alt" onclick="go('+K.indexOf(S.c)+')">Play again</button><button class="alt" onclick="home()">Choose another category</button><div id="msg"></div></div>';
+}
+function share(){
+ var t="I scored "+S.s+"/10 on GhanaQuiz ("+S.c+")! Can you beat me?"+(location.protocol.indexOf("http")===0?" "+location.href:""),m=$("#msg");
+ if(navigator.share){navigator.share({text:t}).catch(function(){});return}
+ m.innerHTML='<p>Copy this and send it:</p><textarea id="ta" readonly rows="3" style="width:100%"></textarea>';
+ var ta=$("#ta");ta.value=t;ta.focus();ta.select();
+ try{document.execCommand("copy")}catch(e){}
+}
+home();
+</script>
+</body>
+</html>
